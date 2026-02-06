@@ -1,0 +1,27 @@
+const params = new URLSearchParams(window.location.search);
+const name = params.get("name") || "Anisha";
+
+document.getElementById("question").innerText =
+  `${name}, will you be my Valentine? 💘`;
+
+const noBtn = document.getElementById("no");
+const hint = document.getElementById("hint");
+
+let count = 0;
+
+noBtn.addEventListener("click", () => {
+  count++;
+
+  if (count === 1) hint.innerText = `"No" seems a bit shy 😈`;
+  if (count === 2) hint.innerText = "Are you sure? 👀";
+
+  if (count >= 3) {
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random() * 250 + "px";
+    noBtn.style.top = Math.random() * 250 + "px";
+  }
+});
+
+document.getElementById("yes").onclick = () => {
+  document.body.innerHTML = "<h1>YAY 💖🥹</h1>";
+};
